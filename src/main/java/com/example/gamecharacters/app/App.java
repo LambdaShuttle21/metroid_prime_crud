@@ -1,11 +1,39 @@
 package com.example.gamecharacters.app;
 
-package edu.dam.gamecharacters.app;
+import com.example.gamecharacters.dao.EntidadGalacticaDAO;
+import com.example.gamecharacters.model.EntidadGalactica;
+import com.example.gamecharacters.util.ConexionSQLite;
 
-import edu.dam.gamecharacters.dao.EntidadGalacticaDAO;
-import edu.dam.gamecharacters.model.EntidadGalactica;
-import edu.dam.gamecharacters.util.ConexionSQLite;
+/*
+git init
+Esto inicializa Git en tu proyecto. Es como activar el escáner de Samus: ahora tu carpeta entiende qué es un repositorio.
 
+✅ git add .
+Le dice a Git: “Quiero incluir todos los archivos en el próximo guardado (commit)”.
+
+✅ git commit -m "mensaje"
+Esto guarda un punto de control en tu proyecto. Es como un “save point” en el juego. Sí, este paso es necesario antes de subir a GitHub.
+
+🚫 ¿Y el git clone?
+Ese comando NO lo necesitas ahora. git clone se usa cuando querés descargar un proyecto de GitHub, no subir uno.
+
+ * remote add origin: le decís a Git dónde está tu repositorio en GitHub
+
+branch -M main: asegurás que tu rama principal se llame main
+
+push -u origin main: subís tu proyecto a GitHub por primera vez
+
+COMO SE SI SE SUBIO A GITHUB?
+
+git remote add origin ... → conecta tu carpeta local con el repositorio en GitHub (el link del repo al final)
+
+git branch -M main → asegura que tu rama principal se llama main
+
+git push -u origin main → sube tu proyecto por primera vez
+
+✅ ¿Cómo saber si funcionó?
+Después de ejecutar el último comando (push), entrá a tu repositorio en GitHub y deberías ver todos tus archivos: src/, pom.xml, App.java, etc.
+*/
 public class App {
     public static void main(String[] args) {
         try {

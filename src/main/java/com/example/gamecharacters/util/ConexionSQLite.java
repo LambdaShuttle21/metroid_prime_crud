@@ -1,4 +1,4 @@
-package com.example.util;
+package com.example.gamecharacters.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -13,11 +13,11 @@ public class ConexionSQLite {
     }
 
     /**
-     * Crea la base de datos y la tabla si no existen.
+     * Crea la base de datos y las tablas si no existen.
      * Es como el "first run" de un juego.
      */
     public static void inicializar() {
-        String sql = """
+        String sqlPersonajes = """
             CREATE TABLE IF NOT EXISTS personajes (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nombre TEXT NOT NULL,
@@ -26,9 +26,23 @@ public class ConexionSQLite {
                 puntos_vida INTEGER DEFAULT 100
             );
             """;
+
+        String sqlEntidades = """
+    CREATE TABLE IF NOT EXISTS entidades (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nombre TEXT NOT NULL,
+        especie TEXT,
+        rol TEXT,
+        nivel_peligro INTEGER,
+        energia_vital INTEGER
+    );
+    """;
+
+
         try (Connection conn = conectar();
              Statement st = conn.createStatement()) {
-            st.execute(sql);
+            st.execute(sqlPersonajes);
+            st.execute(sqlEntidades);
             System.out.println(" Base de datos lista. ¡Empecemos la aventura!");
         } catch (SQLException e) {
             System.err.println(" Error al inicializar: " + e.getMessage());

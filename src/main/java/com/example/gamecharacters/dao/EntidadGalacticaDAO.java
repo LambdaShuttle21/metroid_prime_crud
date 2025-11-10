@@ -1,7 +1,7 @@
-package com.example.dao;
+package com.example.gamecharacters.dao;
 
-import edu.dam.gamecharacters.model.EntidadGalactica;
-import edu.dam.gamecharacters.util.ConexionSQLite;
+import com.example.gamecharacters.model.EntidadGalactica;
+import com.example.gamecharacters.util.ConexionSQLite;
 
 import java.sql.*;
 import java.util.*;

@@ -1,4 +1,5 @@
-package com.example.model;
+package com.example.gamecharacters.model;
+
 
 public class EntidadGalactica {
     private int id;
